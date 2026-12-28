@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FPS Meter : FPS Monitor — Privacy Policy | سياسة الخصوصية</title>
+  <meta name="description" content="Official Privacy Policy & Google Play Data Safety Disclosure for FPS Meter : FPS Monitor (com.fpsmeter.fpsmonitor.realtime). 100% offline on-device FPS counter, refresh rate monitor, and session analytics with zero ads and zero data collection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #121318;
+      --surface-low: #1A1B20;
+      --surface: #1E1F25;
+      --surface-high: #282A2F;
+      --surface-highest: #33353A;
+      --primary: #B0C6FF;
+      --on-primary: #142F60;
+      --primary-container: #2E4578;
+      --on-primary-container: #D9E2FF;
+      --secondary: #BFC6DC;
+      --secondary-container: #404659;
+      --on-secondary-container: #DCE2F9;
+      --tertiary: #DFBBDE;
+      --tertiary-container: #593D5A;
+      --on-tertiary-container: #FDD7FA;
+      --on-surface: #E2E2E9;
+      --on-surface-variant: #C5C6D0;
+      --outline-variant: rgba(68, 70, 79, 0.65);
+      --status-good: #7FDA94;
+      --status-good-bg: rgba(127, 218, 148, 0.14);
+      --status-warn: #FFB86E;
+      --status-warn-bg: rgba(255, 184, 110, 0.14);
+      --accent-cyan: #00E5FF;
+      --accent-amber: #FFAB40;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #FAF8FF;
+      --surface-low: #F4F3FA;
+      --surface: #EEEDF4;
+      --surface-high: #E8E7EF;
+      --surface-highest: #E2E2E9;
+      --primary: #465D91;
+      --on-primary: #FFFFFF;
+      --primary-container: #D9E2FF;
+      --on-primary-container: #2E4578;
+      --secondary: #575E71;
+      --secondary-container: #DCE2F9;
+      --on-secondary-container: #404659;
+      --tertiary: #725572;
+      --tertiary-container: #FDD7FA;
+      --on-tertiary-container: #593D5A;
+      --on-surface: #1A1B20;
+      --on-surface-variant: #44464F;
+      --outline-variant: rgba(197, 198, 208, 0.75);
+      --status-good: #1B6D35;
+      --status-good-bg: rgba(27, 109, 53, 0.12);
+      --status-warn: #8A5100;
+      --status-warn-bg: rgba(138, 81, 0, 0.12);
+      --accent-cyan: #008BA3;
+      --accent-amber: #E65100;
+      --shadow: 0 10px 28px rgba(46, 69, 120, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--on-surface);
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.75;
+      padding-bottom: 64px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body[data-lang="en"] {
+      font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Strict single-language display: either Arabic OR English only */
+    body[data-lang="ar"] .lang-en {
+      display: none !important;
+    }
+
+    body[data-lang="en"] .lang-ar {
+      display: none !important;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .top-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-icon-svg {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.25;
+      direction: ltr;
+      text-align: start;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .controls-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .segmented-bar {
+      display: inline-flex;
+      background: var(--surface-highest);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 22px 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-card {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--primary);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .pill-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .metric-tile {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .tile-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .tile-icon.good {
+      background: var(--status-good-bg);
+      color: var(--status-good);
+    }
+
+    .tile-icon.primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .tile-icon.secondary {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .tile-icon.tertiary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .expressive-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .expressive-item {
+      background: var(--surface);
+      padding: 22px 24px;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .expressive-item.top {
+      border-radius: 26px 26px 6px 6px;
+    }
+
+    .expressive-item.middle {
+      border-radius: 6px;
+    }
+
+    .expressive-item.bottom {
+      border-radius: 6px 6px 26px 26px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .section-subtitle {
+      font-size: 0.83rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    p {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    li {
+      color: var(--on-surface-variant);
+      font-size: 0.93rem;
+      position: relative;
+      padding-inline-start: 18px;
+    }
+
+    li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: 800;
+      position: absolute;
+      inset-inline-start: 2px;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    code {
+      background: var(--surface-high);
+      color: var(--primary);
+      padding: 2px 7px;
+      border-radius: 7px;
+      font-size: 0.83rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .perm-badge {
+      display: inline-block;
+      background: var(--surface-high);
+      color: var(--primary);
+      border: 1px solid var(--outline-variant);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      direction: ltr;
+    }
+
+    .safety-table-wrap {
+      margin-top: 14px;
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-low);
+    }
+
+    table.safety-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    table.safety-table th,
+    table.safety-table td {
+      padding: 11px 14px;
+      text-align: start;
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      vertical-align: top;
+    }
+
+    table.safety-table th {
+      background: var(--surface-high);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    table.safety-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-pill-good {
+      display: inline-block;
+      background: var(--status-good-bg);
+      color: var(--status-good);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      margin-top: 12px;
+      padding: 16px;
+    }
+  </style>
+</head>
+<body data-lang="ar">
+
+  <!-- Sticky TopAppBar -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-row">
+        <!-- Exact FPS Meter : FPS Monitor Launcher Icon SVG -->
+        <svg class="app-icon-svg" viewBox="18 18 72 72" xmlns="http://www.w3.org/2000/svg" aria-label="FPS Meter : FPS Monitor Icon">
+          <defs>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0B111C" />
+              <stop offset="100%" stop-color="#142238" />
+            </linearGradient>
+          </defs>
+          <rect x="18" y="18" width="72" height="72" rx="16" fill="url(#bgGrad)" />
+          <polygon points="54,16 92,54 54,92 16,54" fill="#00E5FF" fill-opacity="0.10" />
+          <path d="M29,40 L29,29 L40,29 M68,29 L79,29 L79,40 M79,68 L79,79 L68,79 M40,79 L29,79 L29,68"
+                fill="none" stroke="#00E5FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M41.9,55.0 A14,14 0 1,1 66.1,55.0"
+                fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="3.8" stroke-linecap="round" />
+          <path d="M41.9,55.0 A14,14 0 1,1 64.0,38.2"
+                fill="none" stroke="#00E5FF" stroke-width="3.8" stroke-linecap="round" />
+          <path d="M64.0,38.2 A14,14 0 0,1 66.1,55.0"
+                fill="none" stroke="#FFAB40" stroke-width="3.8" stroke-linecap="round" />
+          <line x1="54" y1="48" x2="61.4" y2="41.8" stroke="#FFAB40" stroke-width="3.2" stroke-linecap="round" />
+          <circle cx="54" cy="48" r="3.2" fill="#FFFFFF" />
+          <circle cx="54" cy="48" r="1.6" fill="#FFAB40" />
+          <text x="54" y="73.2" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="14.5" letter-spacing="0.6">FPS</text>
+        </svg>
+        <div>
+          <div class="brand-title">FPS Meter : FPS Monitor</div>
+          <div class="brand-sub lang-ar">سياسة الخصوصية وأمان البيانات في Google Play</div>
+          <div class="brand-sub lang-en">Privacy Policy &amp; Google Play Data Safety</div>
+        </div>
+      </div>
+
+      <div class="controls-wrap">
+        <div class="segmented-bar" role="group" aria-label="Language Switcher">
+          <button type="button" id="btn-lang-ar" class="seg-btn active" onclick="setLang('ar')">العربية</button>
+          <button type="button" id="btn-lang-en" class="seg-btn" onclick="setLang('en')">English</button>
+        </div>
+        <div class="segmented-bar" role="group" aria-label="Theme Switcher">
+          <button type="button" id="btn-theme-dark" class="seg-btn active" onclick="setTheme('dark')">
+            <span class="lang-ar">داكن</span><span class="lang-en">Dark</span>
+          </button>
+          <button type="button" id="btn-theme-light" class="seg-btn" onclick="setTheme('light')">
+            <span class="lang-ar">فاتح</span><span class="lang-en">Light</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Featured Hero Overview Card -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <div class="hero-badge-group">
+          <div class="hero-icon-box">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="lang-ar" style="font-size: 1.35rem; font-weight: 800; line-height: 1.3;">
+              سياسة الخصوصية الرسمية وإفصاح أمان البيانات
+            </h1>
+            <h1 class="lang-en" style="font-size: 1.35rem; font-weight: 800; line-height: 1.3;">
+              Official Privacy Policy &amp; Data Safety Disclosure
+            </h1>
+            <div class="lang-ar" style="font-size: 0.86rem; opacity: 0.92;">
+              تاريخ السريان: 2026-12-29 &nbsp;•&nbsp; الإصدار: <code>1.0.0 (1)</code> &nbsp;•&nbsp; الحزمة: <code>com.fpsmeter.fpsmonitor.realtime</code>
+            </div>
+            <div class="lang-en" style="font-size: 0.86rem; opacity: 0.92;">
+              Effective Date: 2026-12-29 &nbsp;•&nbsp; Version: <code>1.0.0 (1)</code> &nbsp;•&nbsp; Package: <code>com.fpsmeter.fpsmonitor.realtime</code>
+            </div>
+          </div>
+        </div>
+        <span class="pill-chip pill-primary lang-ar">يعمل محلياً 100% بدون إنترنت</span>
+        <span class="pill-chip pill-primary lang-en">100% Offline &amp; Zero Data Collected</span>
+      </div>
+
+      <div class="lang-ar">
+        <p style="color: var(--on-primary-container); margin-bottom: 0;">
+          توضح سياسة الخصوصية هذه كيفية تعامل تطبيق <strong>FPS Meter : FPS Monitor</strong> (معرّف الحزمة <code>com.fpsmeter.fpsmonitor.realtime</code>) مع بياناتك وأذونات جهازك. يعمل التطبيق <strong>محلياً بالكامل على جهازك (Offline) بنسبة 100%</strong> لقياس معدل الإطارات الحي (FPS)، ومعدل تحديث الشاشة (Hz)، وتحليلات <code>1% Low</code> و<code>0.1% Low</code> والتقطيع، وتشخيص العتاد — <strong>بدون إذن إنترنت، وبدون إعلانات، وبدون أدوات تتبّع أو تحليلات خارجية، وبدون حسابات أو خوادم سحابية</strong>.
+        </p>
+      </div>
+      <div class="lang-en">
+        <p style="color: var(--on-primary-container); margin-bottom: 0;">
+          This Privacy Policy explains how <strong>FPS Meter : FPS Monitor</strong> (Package ID <code>com.fpsmeter.fpsmonitor.realtime</code>) handles your data and device permissions. The Application operates <strong>100% locally and offline on your device</strong> to measure real-time frame rates (FPS), display refresh rates (Hz), <code>1% Low</code> / <code>0.1% Low</code> frame pacing analytics, and hardware diagnostics — with <strong>no internet permission, no ads, no third-party analytics or tracking SDKs, no accounts, and no remote servers</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Quick Data Safety Summary Strip -->
+    <section class="metrics-grid" aria-label="Google Play Data Safety Summary">
+      <div class="metric-tile">
+        <div class="tile-icon good">ZERO</div>
+        <div>
+          <div class="lang-ar" style="font-weight: 800; font-size: 0.96rem;">لا يجمع ولا يشارك أي بيانات</div>
+          <div class="lang-ar" style="font-size: 0.8rem; color: var(--on-surface-variant);">لا إعلانات، لا تتبّع، لا معرّفات إعلانية، ولا خوادم خارجية</div>
+          <div class="lang-en" style="font-weight: 800; font-size: 0.96rem;">No Data Collected or Shared</div>
+          <div class="lang-en" style="font-size: 0.8rem; color: var(--on-surface-variant);">Zero ads, zero trackers, zero Ad IDs, and zero remote servers</div>
+        </div>
+      </div>
+      <div class="metric-tile">
+        <div class="tile-icon primary">OFFLINE</div>
+        <div>
+          <div class="lang-ar" style="font-weight: 800; font-size: 0.96rem;">بدون إذن إنترنت نهائياً</div>
+          <div class="lang-ar" style="font-size: 0.8rem; color: var(--on-surface-variant);">لا يعلن التطبيق عن إذن INTERNET؛ بياناتك لا تغادر هاتفك أبداً</div>
+          <div class="lang-en" style="font-weight: 800; font-size: 0.96rem;">No Internet Permission</div>
+          <div class="lang-en" style="font-size: 0.8rem; color: var(--on-surface-variant);">The app does not declare INTERNET — nothing ever leaves your phone</div>
+        </div>
+      </div>
+      <div class="metric-tile">
+        <div class="tile-icon tertiary">LOCAL</div>
+        <div>
+          <div class="lang-ar" style="font-weight: 800; font-size: 0.96rem;">تخزين محلي وتصدير باختيارك</div>
+          <div class="lang-ar" style="font-size: 0.8rem; color: var(--on-surface-variant);">تُحفظ إعدادات العداد وسجل الجلسات محلياً ويمكن مسحها بضغطة زر</div>
+          <div class="lang-en" style="font-weight: 800; font-size: 0.96rem;">On-Device Storage &amp; User Exports</div>
+          <div class="lang-en" style="font-size: 0.8rem; color: var(--on-surface-variant);">HUD settings &amp; FPS sessions stay local and wipe in one tap</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Expressive Group: Core Privacy & Data Safety Sections -->
+    <div class="expressive-group">
+
+      <!-- Section 1: Information Collection & Google Play Data Safety -->
+      <article class="expressive-item top">
+        <div class="lang-ar">
+          <div class="section-header">
+            <div class="tile-icon primary">1</div>
+            <div>
+              <h2 class="section-title">جمع البيانات والتخزين المحلي (Google Play Data Safety)</h2>
+              <div class="section-subtitle">إفصاح قسم أمان البيانات في متجر Google Play</div>
+            </div>
+          </div>
+          <p>صُمّم تطبيق <strong>FPS Meter : FPS Monitor</strong> بمبدأ «الخصوصية أولاً» ويعمل بالكامل بدون اتصال بالإنترنت:</p>
+          <ul>
+            <li><strong>عدم جمع أو مشاركة أي بيانات شخصية:</strong> لا يجمع التطبيق ولا يرسل ولا يشارك اسمك، أو بريدك الإلكتروني، أو موقعك الجغرافي، أو معرّف الإعلانات (<code>AD_ID</code>)، أو قائمة تطبيقاتك، أو لقطات شاشتك، أو أي بيانات تحليلات أو تشخيص إلى أي خادم أو طرف ثالث.</li>
+            <li><strong>عدم وجود مكتبات طرف ثالث للتتبّع أو الإعلانات:</strong> لا يحتوي التطبيق على Google AdMob، أو Firebase Analytics، أو Facebook SDK، أو أي أدوات تتبّع سلوكي أو إعلاني.</li>
+            <li><strong>تخزين محلي حصري على جهازك:</strong> تُحفظ تفضيلات تصميم العداد العائم (النمط، الألوان، الحجم، الشفافية، الموقع، اللغة، السمة)، وقائمة الألعاب التي تثبّتها يدوياً، وسجل جلسات قياس الفريمات المسجّلة (<code>fps_sessions.json</code>) حصرياً داخل المساحة الخاصة بالتطبيق على هاتفك فقط.</li>
+            <li><strong>قواعد النسخ الاحتياطي القياسية لنظام أندرويد:</strong> يقتصر النسخ الاحتياطي للنظام (<code>backup_rules.xml</code> و<code>data_extraction_rules.xml</code>) على إعداداتك المحلية وملف سجل الجلسات <code>fps_sessions.json</code> فقط عند تفعيلك للنسخ الاحتياطي في أندرويد.</li>
+          </ul>
+          <div class="safety-table-wrap">
+            <table class="safety-table" aria-label="ملخص أمان البيانات في Google Play">
+              <thead>
+                <tr>
+                  <th>البند (Google Play Data Safety)</th>
+                  <th>الحالة الفعلية في التطبيق</th>
+                  <th>التوضيح</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>البيانات المجمّعة (Data Collected)</strong></td>
+                  <td><span class="status-pill-good">لا شيء (None)</span></td>
+                  <td>التطبيق لا يملك إذن <code>INTERNET</code> ولا يجمع أو يرسل أي بيانات للمطور أو لأي جهة خارجية.</td>
+                </tr>
+                <tr>
+                  <td><strong>البيانات المُشارَكة (Data Shared)</strong></td>
+                  <td><span class="status-pill-good">لا شيء (None)</span></td>
+                  <td>لا توجد أي مشاركة بيانات مع أطراف ثالثة أو شبكات إعلانية.</td>
+                </tr>
+                <tr>
+                  <td><strong>التخزين المحلي على الجهاز</strong></td>
+                  <td><code>SharedPreferences</code> + <code>fps_sessions.json</code></td>
+                  <td>إعدادات العداد وسجل جلسات FPS محفوظة محلياً فقط وقابلة للمسح الفوري من الإعدادات.</td>
+                </tr>
+                <tr>
+                  <td><strong>التقارير المصدّرة (CSV / JSON / PNG)</strong></td>
+                  <td>بطلب مباشر من المستخدم فقط</td>
+                  <td>لا تُنشأ أو تُحفظ في المعرض أو تُشارك إلا عند نقرك بنفسك على أزرار التصدير أو حفظ البطاقة.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lang-en">
+          <div class="section-header">
+            <div class="tile-icon primary">1</div>
+            <div>
+              <h2 class="section-title">Information Collection &amp; Local Storage (Data Safety)</h2>
+              <div class="section-subtitle">Google Play Data Safety Section Disclosure</div>
+            </div>
+          </div>
+          <p><strong>FPS Meter : FPS Monitor</strong> is engineered with a strict privacy-first, offline-only architecture:</p>
+          <ul>
+            <li><strong>Zero Personal Data Collected or Shared:</strong> We do not collect, transmit, sell, or share your name, email, location, Advertising ID (<code>AD_ID</code>), installed app list, screen pixels, telemetry, or diagnostics with any server or third party.</li>
+            <li><strong>No Ads or Third-Party Tracking SDKs:</strong> The Application contains zero advertising SDKs, zero analytics trackers, and zero remote crash collectors.</li>
+            <li><strong>Strictly On-Device Storage:</strong> Your floating HUD customization (style, colors, opacity, size, position, language, theme), manually pinned games, and recorded FPS session logs (<code>fps_sessions.json</code>) remain exclusively in your phone's private app storage.</li>
+            <li><strong>Standard Android Auto-Backup:</strong> System backup declarations (<code>backup_rules.xml</code> &amp; <code>data_extraction_rules.xml</code>) scope exclusively to your local preferences and <code>fps_sessions.json</code> if you enable Android device backup.</li>
+          </ul>
+          <div class="safety-table-wrap">
+            <table class="safety-table" aria-label="Google Play Data Safety Summary">
+              <thead>
+                <tr>
+                  <th>Google Play Data Safety Field</th>
+                  <th>App Status</th>
+                  <th>Explanation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Data Collected</strong></td>
+                  <td><span class="status-pill-good">None</span></td>
+                  <td>The app does not declare the <code>INTERNET</code> permission and transmits zero data off your device.</td>
+                </tr>
+                <tr>
+                  <td><strong>Data Shared</strong></td>
+                  <td><span class="status-pill-good">None</span></td>
+                  <td>Zero data is shared with third parties, data brokers, or ad networks.</td>
+                </tr>
+                <tr>
+                  <td><strong>On-Device Local Data</strong></td>
+                  <td><code>SharedPreferences</code> + <code>fps_sessions.json</code></td>
+                  <td>HUD preferences and recorded FPS sessions stay strictly on your phone and can be wiped in one tap.</td>
+                </tr>
+                <tr>
+                  <td><strong>User Exports (CSV / JSON / PNG)</strong></td>
+                  <td>Strictly User-Initiated</td>
+                  <td>Generated or saved to your Gallery only when you explicitly tap Export or Save PNG Card.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 2: FPS Measurement Modes & MediaProjection Privacy -->
+      <article class="expressive-item middle">
+        <div class="lang-ar">
+          <div class="section-header">
+            <div class="tile-icon tertiary">2</div>
+            <div>
+              <h2 class="section-title">أوضاع قياس الفريمات وخصوصية وضع MediaProjection (بدون روت)</h2>
+              <div class="section-subtitle">شفافية كاملة حول كيفية حساب الإطارات بدون تصوير أو حفظ شاشتك</div>
+            </div>
+          </div>
+          <span class="perm-badge">Display FPS • Content FPS (MediaProjection) • Exact SurfaceFlinger (Shizuku)</span>
+          <ul>
+            <li>
+              <strong>وضع فريمات الشاشة ومعدل التحديث (Display FPS &amp; Refresh Rate Hz):</strong>
+              يستخدم واجهات أندرويد القياسية (<code>Choreographer</code> و<code>DisplayManager</code>) محلياً لعرض تردد الإطارات ومعدل تحديث الشاشة الحي (بما في ذلك شاشات LTPO وVRR) دون أي وصول لمحتوى الشاشة.
+            </li>
+            <li>
+              <strong>وضع فريمات المحتوى بدون روت (Content FPS عبر <code>MediaProjection</code>):</strong>
+              لا يعمل هذا الوضع إطلاقاً إلا إذا اخترته بنفسك ووافقت صراحةً على نافذة إذن التقاط الشاشة النظامية في أندرويد. يقوم المحرك في الذاكرة العشوائية (RAM) فقط بمقارنة سريعة لتغيّر الإطارات منخفضة الدقة لحساب عدد الإطارات الحقيقية المتجددة في الثانية — <strong>ولا يتم إطلاقاً تسجيل فيديو، أو التقاط لقطات شاشة، أو قراءة نصوص أو كلمات مرور، أو حفظ أي صورة من شاشتك على الذاكرة أو رفعها لأي مكان</strong>. ويتوقف الالتقاط فوراً بمجرد إيقاف العداد.
+            </li>
+            <li>
+              <strong>وضع القياس الدقيق عبر Shizuku (<code>Exact SurfaceFlinger</code>):</strong>
+              تكامل اختياري بالكامل مع <code>moe.shizuku.privileged.api</code> يفعّله المستخدم يدوياً لقراءة طوابع عرض الإطارات المباشرة من <code>SurfaceFlinger</code> محلياً لتحقيق أعلى دقة ممكنة في قياس فريمات الألعاب.
+            </li>
+          </ul>
+        </div>
+
+        <div class="lang-en">
+          <div class="section-header">
+            <div class="tile-icon tertiary">2</div>
+            <div>
+              <h2 class="section-title">FPS Measurement Engines &amp; MediaProjection Screen Privacy</h2>
+              <div class="section-subtitle">Full transparency on how frames are counted without recording your screen</div>
+            </div>
+          </div>
+          <span class="perm-badge">Display FPS • Content FPS (MediaProjection) • Exact SurfaceFlinger (Shizuku)</span>
+          <ul>
+            <li>
+              <strong>Display FPS &amp; Refresh Rate (Hz):</strong>
+              Uses standard Android <code>Choreographer</code> and <code>DisplayManager</code> APIs locally to measure panel cadence and adaptive LTPO/VRR refresh rates without inspecting screen content.
+            </li>
+            <li>
+              <strong>Content FPS (No Root via <code>MediaProjection</code>):</strong>
+              Activated strictly when you explicitly choose Content FPS mode and grant Android's native Screen Capture consent dialog. The engine transiently computes lightweight frame-change deltas in RAM solely to count distinct rendered frames per second — <strong>no screenshots, videos, text, passwords, or screen images are ever recorded, stored to disk, or transmitted</strong>. Capture terminates immediately when you stop monitoring.
+            </li>
+            <li>
+              <strong>Exact SurfaceFlinger via Shizuku (Optional):</strong>
+              Optional user-authorized integration with <code>moe.shizuku.privileged.api</code> solely to read true frame presentation timestamps from local <code>SurfaceFlinger</code> for precision gaming telemetry.
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Section 3: Permissions & Foreground Services -->
+      <article class="expressive-item middle">
+        <div class="lang-ar">
+          <div class="section-header">
+            <div class="tile-icon secondary">3</div>
+            <div>
+              <h2 class="section-title">الأذونات والخدمات الأمامية المعلنة في التطبيق</h2>
+              <div class="section-subtitle">شرح تفصيلي لجميع الأذونات في AndroidManifest.xml</div>
+            </div>
+          </div>
+          <ul>
+            <li>
+              <span class="perm-badge">SYSTEM_ALERT_WINDOW • FOREGROUND_SERVICE • FOREGROUND_SERVICE_SPECIAL_USE</span><br />
+              <strong>النافذة العائمة والخدمة الأمامية (<code>FpsOverlayService</code>):</strong> تُستخدم حصرياً لعرض مقياس الفريمات العائم (HUD) وعداد معدل التحديث (Hz) فوق الألعاب والتطبيقات عند تشغيله يدوياً من قِبل المستخدم، مع التزام كامل بسياسة أندرويد 15+ لعدم فرض تردد مرتفع على شاشات LTPO.
+            </li>
+            <li>
+              <span class="perm-badge">FOREGROUND_SERVICE_MEDIA_PROJECTION</span><br />
+              <strong>خدمة قياس فريمات المحتوى:</strong> تُستخدم فقط عندما يختار المستخدم وضع Content FPS (بدون روت) ويمنح موافقة أندرويد الصريحة لحساب تغيّر الإطارات الحي.
+            </li>
+            <li>
+              <span class="perm-badge">POST_NOTIFICATIONS</span><br />
+              <strong>أيقونة الفريمات في شريط الحالة والإشعار التفاعلي:</strong> تُستخدم لعرض رقم الفريمات الحي مباشرة في شريط حالة أندرويد وتوفير أزرار سريعة لبدء/إيقاف التسجيل أو إغلاق العداد أثناء اللعب.
+            </li>
+            <li>
+              <span class="perm-badge">RECEIVE_BOOT_COMPLETED</span><br />
+              <strong>الاستعادة التلقائية بعد إعادة التشغيل (اختياري):</strong> تُستخدم فقط في حال قيامك بتفعيل خيار "استعادة تلقائية بعد إعادة التشغيل" من الإعدادات لإعادة تشغيل العداد العائم بعد إقلاع الجهاز.
+            </li>
+            <li>
+              <span class="perm-badge">WRITE_EXTERNAL_STORAGE (maxSdkVersion="28")</span><br />
+              <strong>حفظ بطاقة التقرير PNG على أندرويد 8 و9 فقط:</strong> يُستخدم حصرياً على API 26–28 عندما تختار بنفسك حفظ بطاقة نتائج جلسة FPS كصورة في المعرض (بينما يعتمد أندرويد 10 فأحدث على واجهة <code>MediaStore</code> بدون الحاجة لإذن التخزين).
+            </li>
+            <li>
+              <span class="perm-badge">NO INTERNET • NO QUERY_ALL_PACKAGES • NO BATTERY EXEMPTION PERMISSION</span><br />
+              <strong>أذونات لا يطلبها التطبيق:</strong> لا يطلب التطبيق إذن الإنترنت (<code>INTERNET</code>)، ولا إذن الوصول لجميع الحزم (<code>QUERY_ALL_PACKAGES</code>)، ولا إذن تجاوز تحسين البطارية المحظور، ولا الموقع الجغرافي، ولا الكاميرا، ولا الميكروفون، ولا جهات الاتصال.
+            </li>
+          </ul>
+        </div>
+
+        <div class="lang-en">
+          <div class="section-header">
+            <div class="tile-icon secondary">3</div>
+            <div>
+              <h2 class="section-title">Permissions &amp; Foreground Services Disclosure</h2>
+              <div class="section-subtitle">Complete breakdown of every AndroidManifest.xml declaration</div>
+            </div>
+          </div>
+          <ul>
+            <li>
+              <span class="perm-badge">SYSTEM_ALERT_WINDOW • FOREGROUND_SERVICE • FOREGROUND_SERVICE_SPECIAL_USE</span><br />
+              <strong>Floating FPS HUD &amp; Foreground Service (<code>FpsOverlayService</code>):</strong> Used strictly when started by the user to display the real-time floating FPS counter and optional independent Refresh Rate (Hz) pill over games and apps, while respecting Android 15+ adaptive LTPO refresh rate hints.
+            </li>
+            <li>
+              <span class="perm-badge">FOREGROUND_SERVICE_MEDIA_PROJECTION</span><br />
+              <strong>Content FPS Foreground Service:</strong> Used exclusively when the user selects No-Root Content FPS mode and grants Android's system screen-capture consent to measure live visual frame updates.
+            </li>
+            <li>
+              <span class="perm-badge">POST_NOTIFICATIONS</span><br />
+              <strong>Live Status Bar FPS Icon &amp; Controls:</strong> Displays the live numeric FPS counter in the Android status bar and provides persistent Record / Stop / Turn Off actions while monitoring is active.
+            </li>
+            <li>
+              <span class="perm-badge">RECEIVE_BOOT_COMPLETED</span><br />
+              <strong>Optional Auto-Restore After Reboot:</strong> Used strictly if you enable "Auto-Restore After Reboot" in Settings so the HUD automatically resumes after device restart.
+            </li>
+            <li>
+              <span class="perm-badge">WRITE_EXTERNAL_STORAGE (maxSdkVersion="28")</span><br />
+              <strong>Legacy PNG Report Save (Android 8–9 only):</strong> Used solely on API 26–28 when you manually tap "Save PNG Card" to save an FPS report image to your Gallery (Android 10+ uses scoped <code>MediaStore</code> with zero storage permission).
+            </li>
+            <li>
+              <span class="perm-badge">NO INTERNET • NO QUERY_ALL_PACKAGES • NO BATTERY EXEMPTION PERMISSION</span><br />
+              <strong>Permissions Explicitly NOT Requested:</strong> The app does not request <code>INTERNET</code>, <code>QUERY_ALL_PACKAGES</code>, <code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>, location, camera, microphone, or contacts.
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Section 4: Games Launcher (<queries>), Shizuku & Exports -->
+      <article class="expressive-item middle">
+        <div class="lang-ar">
+          <div class="section-header">
+            <div class="tile-icon primary">4</div>
+            <div>
+              <h2 class="section-title">مشغّل الألعاب (&lt;queries&gt;)، وتكامل Shizuku، ومشاركة التقارير</h2>
+              <div class="section-subtitle">معالجة محلية آمنة للقوائم والملفات المصدّرة</div>
+            </div>
+          </div>
+          <ul>
+            <li><strong>رؤية التطبيقات المحدّدة (<code>&lt;queries&gt;</code>):</strong> يستخدم التطبيق استعلام مشغّل التطبيقات القياسي (<code>ACTION_MAIN</code> / <code>CATEGORY_LAUNCHER</code>) وحزمة Shizuku محلياً فقط لعرض ألعابك المثبّتة داخل قسم "الألعاب" وتمكينك من تثبيتها وتشغيلها مباشرة مع العداد العائم. لا يتم أبداً جمع أو إرسال قائمة تطبيقاتك لأي جهة.</li>
+            <li><strong>ملفات CSV وJSON وPNG المصدّرة:</strong> عند استخدامك لميزة التصدير أو المشاركة في سجل الجلسات، يُنشئ التطبيق ملف التقرير محلياً ويستخدم نظام المشاركة الرسمي في أندرويد (<code>FileProvider</code>) بحيث تتحكم أنت وحدك في التطبيق أو الشخص الذي ترسل له التقرير.</li>
+            <li><strong>دعم الأتمتة المحلية (Quick Settings Tiles &amp; Broadcast Intents):</strong> يدعم التطبيق مربعات الإعدادات السريعة وإشارات البث المحلية (مثل Tasker/MacroDroid) لتشغيل أو إيقاف العداد محلياً على جهازك دون أي اتصال شبكي.</li>
+          </ul>
+        </div>
+
+        <div class="lang-en">
+          <div class="section-header">
+            <div class="tile-icon primary">4</div>
+            <div>
+              <h2 class="section-title">Games Launcher (&lt;queries&gt;), Shizuku &amp; Session Exports</h2>
+              <div class="section-subtitle">Safe local handling of app lists and user-exported reports</div>
+            </div>
+          </div>
+          <ul>
+            <li><strong>Scoped Package Visibility (<code>&lt;queries&gt;</code>):</strong> Uses Android's standard launcher query (<code>ACTION_MAIN</code> / <code>CATEGORY_LAUNCHER</code>) and <code>moe.shizuku.privileged.api</code> strictly on-device so you can browse, pin, and launch your games with the FPS HUD. Your installed app list is never collected or transmitted.</li>
+            <li><strong>CSV, JSON &amp; PNG Report Exports:</strong> When you tap Export or Save PNG Card in Session History, the report file is created locally and shared via Android's standard <code>FileProvider</code> share sheet strictly to destinations you choose.</li>
+            <li><strong>Local Automation &amp; Quick Tiles:</strong> Supports Android Quick Settings tiles and local broadcast intents (e.g., Tasker/MacroDroid) to toggle the HUD or recording entirely on-device.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Section 5: Data Retention, Deletion, Children's Privacy & Disclaimer -->
+      <article class="expressive-item bottom">
+        <div class="lang-ar">
+          <div class="section-header">
+            <div class="tile-icon good">5</div>
+            <div>
+              <h2 class="section-title">الاحتفاظ بالبيانات، الحذف الفوري، خصوصية الأطفال، وإخلاء المسؤولية</h2>
+              <div class="section-subtitle">تحكم كامل ببياناتك وامتثال لـ GDPR / CCPA / COPPA</div>
+            </div>
+          </div>
+          <ul>
+            <li><strong>حذف جميع البيانات فوراً بضغطة زر:</strong> يمكنك مسح كافة إعدادات العداد وقائمة الألعاب المثبّتة وجميع جلسات الفريمات المسجّلة نهائياً في أي وقت عبر <strong>الإعدادات &larr; إعادة ضبط الإعدادات (Reset App Settings)</strong>، أو من خلال مسح بيانات التطبيق في إعدادات أندرويد، أو إلغاء تثبيت التطبيق.</li>
+            <li><strong>الاحتفاظ بالبيانات:</strong> لا نحتفظ بأي بيانات على أي خادم خارجي؛ وتبقى ملفاتك المحلية على جهازك وحدك حتى تقرر حذفها.</li>
+            <li><strong>خصوصية الأطفال (COPPA / GDPR):</strong> نظراً لأن التطبيق لا يجمع ولا ينقل أي بيانات شخصية أو تقنية من أي مستخدم، فإنه يحمي خصوصية جميع المستخدمين بمن فيهم الأطفال دون سن 13 عاماً بشكل كامل.</li>
+            <li><strong>إخلاء المسؤولية القانوني:</strong> تطبيق <strong>FPS Meter : FPS Monitor</strong> هو أداة مستقلة لقياس معدل الإطارات ومعدل التحديث وتشخيص عتاد الجهاز، وهو غير تابع أو معتمد من Google أو Shizuku أو أي ناشر أو مطوّر ألعاب. جميع العلامات التجارية تعود لمالكيها الأصليين.</li>
+            <li><strong>التحديثات والتواصل معنا:</strong> قد نقوم بتحديث سياسة الخصوصية هذه عند إضافة ميزات جديدة مع تحديث «تاريخ السريان» أعلاه. لأي استفسارات تتعلق بالخصوصية، يرجى التواصل معنا عبر البريد الإلكتروني للدعم الموضح في صفحة التطبيق الرسمية على متجر Google Play.</li>
+          </ul>
+        </div>
+
+        <div class="lang-en">
+          <div class="section-header">
+            <div class="tile-icon good">5</div>
+            <div>
+              <h2 class="section-title">Data Retention, Instant Deletion, Children's Privacy &amp; Disclaimer</h2>
+              <div class="section-subtitle">Full user control &amp; GDPR / CCPA / COPPA compliance</div>
+            </div>
+          </div>
+          <ul>
+            <li><strong>Instant One-Tap Data Deletion:</strong> You can permanently erase all overlay preferences, pinned games, and saved FPS session recordings at any time via <strong>Settings &rarr; Reset App Settings</strong>, by clearing app storage in Android Settings, or by uninstalling the Application.</li>
+            <li><strong>Data Retention:</strong> Zero data is retained on external servers. Local files stay strictly on your device until you delete them or uninstall the app.</li>
+            <li><strong>Children's Privacy (COPPA / GDPR):</strong> Because the Application collects, stores, and transmits zero personal or behavioral data from any user, it inherently safeguards the privacy of all users, including children under 13.</li>
+            <li><strong>Independent Utility Disclaimer:</strong> <strong>FPS Meter : FPS Monitor</strong> is an independent real-time frame rate, refresh rate, and hardware telemetry utility and is not affiliated with, endorsed by, or sponsored by Google, Shizuku, or any game publisher. All trademarks belong to their respective owners.</li>
+            <li><strong>Updates &amp; Contact Us:</strong> We may update this Privacy Policy if new features are introduced, updating the Effective Date above accordingly. For any privacy questions, please contact us via the developer support email listed on our official Google Play Store listing.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+
+    <footer class="footer">
+      <span class="lang-ar">FPS Meter : FPS Monitor • الحزمة com.fpsmeter.fpsmonitor.realtime • جميع الحقوق محفوظة</span>
+      <span class="lang-en">FPS Meter : FPS Monitor • Package com.fpsmeter.fpsmonitor.realtime • All Rights Reserved</span>
+    </footer>
+
+  </main>
+
+  <script>
+    function setLang(mode) {
+      const normalized = (mode === 'en') ? 'en' : 'ar';
+      document.body.setAttribute('data-lang', normalized);
+      if (normalized === 'en') {
+        document.documentElement.setAttribute('dir', 'ltr');
+        document.documentElement.setAttribute('lang', 'en');
+      } else {
+        document.documentElement.setAttribute('dir', 'rtl');
+        document.documentElement.setAttribute('lang', 'ar');
+      }
+      document.getElementById('btn-lang-ar').classList.toggle('active', normalized === 'ar');
+      document.getElementById('btn-lang-en').classList.toggle('active', normalized === 'en');
+    }
+
+    function setTheme(theme) {
+      const normalized = (theme === 'light') ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', normalized);
+      document.getElementById('btn-theme-dark').classList.toggle('active', normalized === 'dark');
+      document.getElementById('btn-theme-light').classList.toggle('active', normalized === 'light');
+    }
+
+    // Automatically select English or Arabic based on URL query (?lang=en / ?lang=ar) or browser language
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = (params.get('lang') || '').toLowerCase();
+      if (qLang === 'en' || qLang === 'ar') {
+        setLang(qLang);
+      } else {
+        const navLang = (navigator.language || 'ar').toLowerCase();
+        setLang(navLang.startsWith('ar') ? 'ar' : 'en');
+      }
+    })();
+  </script>
+</body>
+</html>
